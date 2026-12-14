@@ -11,6 +11,8 @@ A `.DS_Store` holds what the Finder remembers about one folder: how it is viewed
 - **Records**: `Store::get`, `set`, `remove`, `remove_name`; names compare without regard to case, as the file's order does.
 - **Put-back**: `set_put_back(name, folder, original_name)` and `remove_put_back(name)` write and drop the `ptbL` and `ptbN` records Finder keeps for an item in the Trash.
 
+## Quick start
+
 ```rust
 use atlas_dsstore::Store;
 
