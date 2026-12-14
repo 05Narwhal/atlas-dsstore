@@ -25,6 +25,15 @@ assert_eq!(again.put_back("report 2.txt"), Some(("Users/ann/Docs", "report.txt")
 
 The layout follows Wim Lewis's published format notes (`Mac::Finder::DSStore`). A file written here has not been checked against a Mac's Finder: that is the one thing the tests cannot say.
 
+## Install
+
+```toml
+[dependencies]
+atlas-dsstore = "26.1.0-a"
+```
+
+Versions follow `26.MAJOR.MINOR-STAGE`: the year, the major and minor version, and a stage letter (`a` alpha, `b` beta, `s` stable). Cargo treats a stage suffix as a pre-release, so name the version exactly as above.
+
 ## Licence
 
 MIT or Apache-2.0, at your option.
