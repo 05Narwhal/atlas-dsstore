@@ -21,7 +21,8 @@
 //! Value types: `bool` 1 byte, `long` and `shor` 4, `type` 4, `comp` and `dutc` 8, `blob` u32
 //! length and bytes, `ustr` u32 units and UTF-16BE.
 //!
-//! The reader keeps every record, whatever its type, so a rewrite loses nothing. The writer
+//! The reader keeps every record of the types above, so a rewrite keeps them all; a value of
+//! any other type is an error, because its length is unknown. The writer
 //! builds a fresh file: the free lists tile the address space exactly (what the Finder
 //! allocates from next), the tree has as many levels as the records need and the nodes are
 //! sized so that at least two of the largest records fit.
@@ -34,6 +35,7 @@
 //! let again = Store::parse(&store.to_bytes().unwrap()).unwrap();
 //! assert_eq!(again.put_back("report 2.txt"), Some(("Users/ann/Docs", "report.txt")));
 //! ```
+#![doc = include_str!("../docs/guide.md")]
 
 use std::collections::HashSet;
 
